@@ -1,0 +1,37 @@
+{
+  "name": "vscode-ds-pack",
+  "displayName": "Data Science Python Pack (ty + Jupyter + Ruff)",
+  "description": "VS Code Extension Pack for Data Science: Python, Astral ty LSP, Jupyter, Ruff, Data Wrangler, Rainbow CSV, TOML, and YAML.",
+  "version": "1.0.0",
+  "publisher": "yosuke-yuikimatsu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yosuke-yuikimatsu/vscode-ds-pack.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "keywords": [
+    "python",
+    "data-science",
+    "jupyter",
+    "ty",
+    "ruff",
+    "lsp",
+    "extension-pack"
+  ],
+  "extensionPack": [
+    "ms-python.python",
+    "astral-sh.ty",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "ms-toolsai.datawrangler",
+    "mechatroner.rainbow-csv",
+    "tamasfe.even-better-toml",
+    "redhat.vscode-yaml"
+  ]
+}

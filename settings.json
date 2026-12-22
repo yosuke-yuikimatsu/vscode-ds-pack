@@ -1,0 +1,14 @@
+{
+  "editor.semanticHighlighting.enabled": true,
+  "python.languageServer": "None",
+  "notebook.lineNumbers": "on",
+  "notebook.outline.showCodeCells": true,
+  "notebook.diff.ignoreMetadata": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "explicit"
+    }
+  }
+}

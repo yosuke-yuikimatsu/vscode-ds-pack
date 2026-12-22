@@ -2,5 +2,8 @@
 .github/**
 .gitignore
 *.vsix
+*.zip
+scripts/**
+vscode-ds-offline-*/
 settings.json
 node_modules/**

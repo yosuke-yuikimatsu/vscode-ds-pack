@@ -1,0 +1,44 @@
+name: Build Offline Bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Target VS Code platform (e.g. darwin-arm64, win32-x64, linux-x64)"
+        required: false
+        default: "darwin-arm64"
+      release_tag:
+        description: "GitHub Release tag to attach the archive to"
+        required: false
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download VSIX files and dependencies
+        run: node scripts/build-offline-bundle.mjs --platform "${{ inputs.platform || 'darwin-arm64' }}"
+
+      - name: Pack ZIP archive
+        run: |
+          PLATFORM="${{ inputs.platform || 'darwin-arm64' }}"
+          chmod +x "vscode-ds-offline-${PLATFORM}/install.sh"
+          zip -r "vscode-ds-offline-${PLATFORM}.zip" "vscode-ds-offline-${PLATFORM}"
+          ls -lh "vscode-ds-offline-${PLATFORM}.zip"
+
+      - name: Upload archive to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || 'v1.0.0' }}
+          files: vscode-ds-offline-${{ inputs.platform || 'darwin-arm64' }}.zip

@@ -40,6 +40,19 @@ gh release download --repo yosuke-yuikimatsu/vscode-ds-pack -p "vscode-ds-pack.v
 code --install-extension vscode-ds-pack.vsix
 ```
 
+## Оффлайн-установка без Marketplace (macOS Apple Silicon — `darwin-arm64`)
+
+Полный архив со всеми `.vsix` и их зависимостями (без `Pylance`, так как используется `ty`) доступен в GitHub Releases:
+
+```bash
+curl -fsSL -o vscode-ds-offline-darwin-arm64.zip \
+  "https://github.com/yosuke-yuikimatsu/vscode-ds-pack/releases/latest/download/vscode-ds-offline-darwin-arm64.zip"
+unzip vscode-ds-offline-darwin-arm64.zip
+bash vscode-ds-offline-darwin-arm64/install.sh
+```
+
+> Собрать оффлайн-архив под любую платформу (`darwin-arm64`, `win32-x64`, `linux-x64`) можно через GitHub Actions (**Build Offline Bundle** -> `Run workflow`) или локально: `node scripts/build-offline-bundle.mjs --platform darwin-arm64`.
+
 ## Рекомендуемый `settings.json`
 
 Скопируйте настройки из файла [`settings.json`](./settings.json) в ваш пользовательский `settings.json` VS Code, чтобы:
